@@ -91,6 +91,7 @@ a{color:#087052}.back{text-decoration:none;font-weight:bold}
 <a class="back" href="./">← يلا رحلة</a>
 <article class="card">
 <h1>تذاكر طيران رخيصة من السعودية: قارن السعر الكامل قبل الحجز</h1>
+<p><a class="cta" href="index.html#booking" data-flight-search-cta="top">✈️ ابدأ مقارنة أسعار الرحلات الآن</a></p>
 <p>البحث عن <strong>رحلات رخيصة</strong> لا يعني اختيار أول سعر منخفض يظهر. تبدأ المقارنة الصحيحة بالمسار نفسه والتواريخ نفسها، ثم تشمل الأمتعة ومدة التوقف والمطار وشروط التغيير. في يلا رحلة يمكنك بدء البحث من السعودية ومراجعة الخيارات الحالية، بينما يؤكد مزود الحجز السعر والتوفر النهائيين.</p>
 
 <h2>كيف تقارن تذاكر الطيران بطريقة عملية؟</h2>
@@ -145,5 +146,13 @@ a{color:#087052}.back{text-decoration:none;font-weight:bold}
 <p><small>تنويه: قد نحصل على عمولة عند إتمام حجز مؤهل عبر بعض روابط الشراكة، دون تغيير السعر عليك من جانب يلا رحلة. النقر أو الانتقال إلى المزود لا يعني إتمام حجز.</small></p>
 </article>
 </main>
+<script id="flight-search-cta-tracking">
+document.addEventListener('click',function(e){
+  var a=e.target.closest&&e.target.closest('a[href="index.html#booking"]');
+  if(a&&typeof gtag==='function'){
+    gtag('event','flight_search_cta_click',{page_path:location.pathname,cta_position:a.dataset.flightSearchCta||'bottom'});
+  }
+});
+</script>
 </body>
 </html>
