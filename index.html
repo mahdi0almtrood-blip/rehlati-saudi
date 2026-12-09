@@ -599,9 +599,14 @@ main{padding-top:164px!important}
     // "Open app" link, but downloading the app is not required to continue on the website.
     window.yallaTrack&&window.yallaTrack('hotel_affiliate_click',{source:source||'form',provider:'expedia',affiliate:true});
     showStatus(x);
-    const providerTab=window.open(url,'_blank');
-    if(providerTab){try{providerTab.opener=null}catch(_){}}
-    else window.location.assign(url);
+    const providerLink=document.createElement('a');
+    providerLink.href=url;
+    providerLink.target='_blank';
+    providerLink.rel='noopener noreferrer';
+    providerLink.hidden=true;
+    document.body.appendChild(providerLink);
+    providerLink.click();
+    providerLink.remove();
     return true;
   };
   ci.addEventListener('change',()=>{co.min=addDays(ci.value,1);if(!co.value||co.value<=ci.value)co.value=addDays(ci.value,1);refresh()});
