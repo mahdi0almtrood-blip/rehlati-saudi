@@ -510,7 +510,7 @@ main{padding-top:164px!important}
 <label><span class="ar-only">الغرف</span><span class="en-only">Rooms</span><select id="hotelRooms"><option selected>1</option><option>2</option><option>3</option><option>4</option></select></label>
 </div><button class="hotel-search-btn" id="hotelSearchBtn" type="submit" disabled aria-disabled="true"><span class="ar-only">اختر الوجهة والتواريخ</span><span class="en-only">Choose destination and dates</span></button>
 </form>
-<p id="hotelProviderNote" class="live-price-note"><span class="ar-only">بعد إدخال الوجهة والتواريخ يتفعّل الزر ويفتح Expedia عبر رابط الانتساب المرتبط بحسابنا. أكمل البحث والحجز لدى المزود؛ لا تُعد العمولة مؤكدة إلا بعد تسجيل حجز مؤهل في لوحة الشريك.</span><span class="en-only">After entering a destination and valid dates, the button opens Expedia through our connected affiliate link. Complete the search and booking with the provider; commission is confirmed only after an eligible booking is recorded in the partner dashboard.</span></p>
+<p id="hotelProviderNote" class="live-price-note"><span class="ar-only">بعد إدخال الوجهة والتواريخ يفتح موقع Expedia في تبويب مستقل عبر رابط الانتساب المرتبط بحسابنا. لا يلزم تنزيل أي تطبيق؛ إذا ظهر خيار «فتح التطبيق» فتجاهله وتابع الحجز من صفحة الويب. لا تُعد العمولة مؤكدة إلا بعد تسجيل حجز مؤهل في لوحة الشريك.</span><span class="en-only">After entering a destination and valid dates, the Expedia website opens in a separate tab through our connected affiliate link. No app download is required; if “Open app” appears, ignore it and continue on the website. Commission is confirmed only after an eligible booking is recorded in the partner dashboard.</span></p>
 <div class="hotel-result-head"><b id="hotelResultsTitle"><span class="ar-only">استكشف وجهات الإقامة</span><span class="en-only">Explore stay destinations</span></b><span class="hotel-price-pill"><span class="ar-only">أكمل البحث للانتقال إلى مزود الحجز</span><span class="en-only">Complete the search to continue to the booking provider</span></span></div>
 <p class="live-price-note"><span class="ar-only">استكشف وجهات الإقامة — الصور للإلهام وليست عرضًا لفندق محدد. السعر والتوفر النهائيان لدى مزود فنادق موثوق.</span><span class="en-only">Explore stay destinations — illustrative photos, not specific hotel listings. Final prices and availability are confirmed on Expedia.</span></p>
 <div class="hotel-carousel-controls"><button type="button" id="hotelSlidePrev"><span class="ar-only">السابق</span><span class="en-only">Previous</span></button><button type="button" id="hotelSlidePause" aria-pressed="false"><span class="ar-only">إيقاف الحركة</span><span class="en-only">Pause motion</span></button><button type="button" id="hotelSlideNext"><span class="ar-only">التالي</span><span class="en-only">Next</span></button></div>
@@ -579,7 +579,7 @@ main{padding-top:164px!important}
     submitBtn.disabled=!ready;
     submitBtn.setAttribute('aria-disabled',String(!ready));
     submitBtn.dataset.ready=String(ready);
-    submitBtn.innerHTML='<span class="ar-only">'+(ready?'فتح فنادق Expedia المتتبعة':'اختر الوجهة والتواريخ')+'</span><span class="en-only">'+(ready?'Open tracked Expedia hotels':'Choose destination and dates')+'</span>';
+    submitBtn.innerHTML='<span class="ar-only">'+(ready?'فتح موقع Expedia — لا يلزم تطبيق':'اختر الوجهة والتواريخ')+'</span><span class="en-only">'+(ready?'Open Expedia website — no app required':'Choose destination and dates')+'</span>';
     f.classList.toggle('hotel-ready',ready);
     try{localStorage.setItem(storageKey,JSON.stringify(x))}catch(_){}
     return ready;
@@ -595,10 +595,12 @@ main{padding-top:164px!important}
     if(!valid(x)){refresh();(!d.value.trim()?d:ci).focus();return false}
     try{localStorage.setItem(storageKey,JSON.stringify(x))}catch(_){}
     const url=providerUrl(x);
-    // Open the booking results immediately from the user's click; defer non-essential UI/analytics work.
-    // A single same-tab navigation avoids popup blockers and duplicate redirects.
+    // Keep Yalla Rehla open and launch Expedia's website separately. Expedia may display an optional
+    // "Open app" link, but downloading the app is not required to continue on the website.
     window.yallaTrack&&window.yallaTrack('hotel_affiliate_click',{source:source||'form',provider:'expedia',affiliate:true});
-    window.location.assign(url);
+    showStatus(x);
+    const providerTab=window.open(url,'_blank','noopener,noreferrer');
+    if(!providerTab)window.location.assign(url);
     return true;
   };
   ci.addEventListener('change',()=>{co.min=addDays(ci.value,1);if(!co.value||co.value<=ci.value)co.value=addDays(ci.value,1);refresh()});
